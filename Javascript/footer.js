@@ -12,7 +12,7 @@ class SiteFooter extends HTMLElement {
                                 class="footer-brand-link"
                             >
                                 <img
-                                    src="/imgs/ambition-it-logo-transparent-cropped.png"
+                                    src="/imgs/ambition-it-mark.png"
                                     alt="Ambition IT"
                                     class="footer-logo"
                                 >

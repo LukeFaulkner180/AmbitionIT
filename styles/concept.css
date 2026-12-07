@@ -47,7 +47,7 @@ a:focus-visible {
 
 .demo-notice {
     color: #fff;
-    background: #231633;
+    background: #251a35;
 }
 
 .demo-notice .demo-shell,
@@ -144,66 +144,27 @@ a:focus-visible {
     box-shadow: inset 0 0 0 2px #ffffff85;
 }
 
+
 .demo-art {
-    display: grid;
-    min-height: clamp(225px, 36vw, 425px);
-    place-items: center;
+    min-width: 0;
+    margin: 0;
     overflow: hidden;
-    border-radius: 16px;
     background: var(--panel);
+    border: 1px solid var(--stroke);
+    border-radius: 18px;
 }
 
-.demo-auto .demo-art {
-    background: radial-gradient(ellipse at 65% 50%, #567567, #122d22 79%);
+.demo-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.35;
+    object-fit: cover;
+    object-position: center 59%;
 }
 
-.demo-auto .demo-art::before {
-    width: 63%;
-    max-width: 285px;
-    aspect-ratio: 1;
-    transform: rotate(-13deg);
-    border: 11px solid #17241e;
-    border-radius: 50%;
-    background:
-        radial-gradient(circle, #728c7e 0 9%, #17241e 9% 16%, transparent 16% 55%, #0d1e16 55% 63%, #7a9483 64% 66%, #253930 67%),
-        repeating-conic-gradient(#bed3c7 0 10deg, #314a3d 11deg 14deg, #15281d 15deg 44deg, #314a3d 45deg);
-    box-shadow: 0 20px 44px #050e07ba;
-    content: "";
-}
-
-.demo-cafe .demo-art {
-    background: linear-gradient(138deg, #f8d0ad, #ecb499);
-}
-
-.demo-cafe .demo-art::before {
-    width: 63%;
-    max-width: 282px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background:
-        radial-gradient(ellipse at 54% 49%, #fbe4c3 0 9%, transparent 10%),
-        repeating-radial-gradient(ellipse at 48% 47%, #f1c999 0 7px, #975333 8px 15px, #ba7149 16px 23px);
-    border: clamp(11px, 2vw, 27px) solid #fff6e8;
-    outline: clamp(7px, 1.7vw, 20px) solid #f4e5d4;
-    box-shadow: 0 26px 45px #773d396b;
-    content: "";
-}
-
-.demo-studio .demo-art {
-    background:
-        repeating-linear-gradient(0deg, #796ca023 0 1px, transparent 1px 22px),
-        repeating-linear-gradient(90deg, #796ca023 0 1px, transparent 1px 22px),
-        #e6dff4;
-}
-
-.demo-studio .demo-art::before {
-    width: 70%;
-    max-width: 350px;
-    aspect-ratio: 1.15;
-    background:
-        linear-gradient(116deg, #393356 13%, #6b5e94 13% 44%, #e4d2f8 44% 60%, #b197d9 60% 75%, #57467e 75%);
-    clip-path: polygon(0 57%, 21% 25%, 44% 40%, 72% 7%, 100% 26%, 100% 75%, 71% 97%, 41% 81%, 18% 93%, 0 80%);
-    content: "";
+.demo-studio .demo-art img {
+    object-position: center 46%;
 }
 
 .demo-section {
