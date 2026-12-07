@@ -449,6 +449,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function setupAmbientBackground() {
     if (
+        document.body.classList.contains("home-page") ||
         document.querySelector(".site-ambient-background")
     ) {
         return;
@@ -541,7 +542,7 @@ function setupPageTransitions() {
     document.addEventListener("click", (event) => {
         const link = event.target.closest("a");
 
-        if (!link) {
+        if (!link || event.defaultPrevented) {
             return;
         }
 

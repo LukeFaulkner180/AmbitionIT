@@ -745,8 +745,32 @@ function setupFormsparkContactForm() {
 
 function initializeContactPage() {
     setupRealisticContactMap();
+    setupProjectStarterHandoff();
     setupPricingEstimateHandoff();
     setupFormsparkContactForm();
+}
+
+function setupProjectStarterHandoff() {
+    const params = new URLSearchParams(window.location.search);
+    const service = params.get("service");
+    if (service !== "new-website" && service !== "redesign") {
+        return;
+    }
+
+    const services = document.querySelectorAll('#contact-form [name="service"]');
+    const selectedService = [...services].find((option) => option.value === service);
+    if (!selectedService) {
+        return;
+    }
+    selectedService.checked = true;
+
+    const websiteType = document.querySelector("#project-website-type");
+    const selectedType = [...websiteType.options].find((option) => option.value === params.get("build"));
+    if (selectedType) {
+        selectedType.selected = true;
+        websiteType.disabled = false;
+        document.querySelector("#website-type-field").hidden = false;
+    }
 }
 
 if (document.readyState === "loading") {
