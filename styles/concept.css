@@ -205,10 +205,48 @@ a:focus-visible {
     max-width: 62ch;
 }
 
+.demo-concept-footer {
+    padding-block: 18px;
+    color: #fff;
+    background: #251a35;
+}
+
+.demo-concept-footer .demo-shell {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px 20px;
+}
+
+.demo-concept-footer a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: #f5e8ff;
+    font-weight: 700;
+    text-underline-offset: 4px;
+}
+
+.demo-concept-footer a:focus-visible {
+    outline-color: #e7c7ff;
+}
+
 @media (max-width: 680px) {
     .demo-hero,
     .demo-cards {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .demo-nav-links {
+        gap: 3px 18px;
+    }
+
+    .demo-nav-links a,
+    .demo-notice a {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
     }
 }
 

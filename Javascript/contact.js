@@ -3,74 +3,38 @@
 ========================= */
 
 async function setupRealisticContactMap() {
-    const locationContent = document.querySelector(
-        ".contact-location-panel > div:last-child"
-    );
+    const locationMedia = document.querySelector(".interior-location-media");
+    const fallback = locationMedia?.querySelector(".contact-location-fallback");
 
-    if (!locationContent) {
+    if (!fallback) {
         return;
     }
 
-    /*
-     * Remove the previous illustrated map if it exists.
-     */
-    const oldMap = locationContent.querySelector(
-        ".contact-uk-map"
-    );
-
-    if (oldMap) {
-        oldMap.remove();
-    }
-
-    /*
-     * Create the interactive map container.
-     */
     const mapElement = document.createElement("div");
-
     mapElement.id = "contact-uk-map";
     mapElement.className = "contact-uk-map";
-
-    mapElement.setAttribute(
-        "role",
-        "region"
-    );
-
+    mapElement.setAttribute("data-loading", "");
+    mapElement.setAttribute("role", "region");
     mapElement.setAttribute(
         "aria-label",
         "Interactive map showing East Anglia and Ambition IT in Stowmarket"
     );
 
-    locationContent.insertAdjacentElement(
-        "afterbegin",
-        mapElement
-    );
-
-    addRealisticMapStyles();
-
     try {
         await loadLeafletAssets();
-
-        createLeafletMap(mapElement);
+        addRealisticMapStyles();
+        locationMedia.append(mapElement);
+        createLeafletMap(mapElement, () => {
+            mapElement.removeAttribute("data-loading");
+            fallback.hidden = true;
+        });
     } catch (error) {
-        console.error(
-            "The contact map could not be loaded.",
-            error
-        );
-
-        mapElement.innerHTML = `
-            <div class="contact-map-fallback">
-                <strong>Based in Stowmarket, Suffolk</strong>
-
-                <span>
-                    Supporting businesses across East Anglia
-                    and remotely.
-                </span>
-            </div>
-        `;
+        mapElement.remove();
+        console.error("The contact map could not be loaded.", error);
     }
 }
 
-function createLeafletMap(mapElement) {
+function createLeafletMap(mapElement, onFirstTile) {
     const map = L.map(
         mapElement,
         {
@@ -94,7 +58,7 @@ function createLeafletMap(mapElement) {
             attribution:
                 '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         }
-    ).addTo(map);
+    ).once("tileload", onFirstTile).addTo(map);
 
     /*
      * Approximate East Anglia service-area boundary.
@@ -340,24 +304,6 @@ function addRealisticMapStyles() {
         .contact-map-popup strong {
             display: block;
             margin-bottom: 2px;
-        }
-
-        .contact-map-fallback {
-            display: flex;
-            min-height: 390px;
-            padding: 30px;
-
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-
-            color: #aaaaaa;
-            line-height: 1.7;
-            text-align: center;
-        }
-
-        .contact-map-fallback strong {
-            color: #ffffff;
         }
 
         @keyframes contact-map-pin-pulse {
