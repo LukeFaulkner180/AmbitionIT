@@ -768,7 +768,7 @@ function initializeContactPage() {
 function setupProjectStarterHandoff() {
     const params = new URLSearchParams(window.location.search);
     const service = params.get("service");
-    if (service !== "new-website" && service !== "redesign") {
+    if (!["new-website", "redesign", "web-application"].includes(service)) {
         return;
     }
 
@@ -778,6 +778,10 @@ function setupProjectStarterHandoff() {
         return;
     }
     selectedService.checked = true;
+
+    if (service === "web-application") {
+        return;
+    }
 
     const websiteType = document.querySelector("#project-website-type");
     const selectedType = [...websiteType.options].find((option) => option.value === params.get("build"));

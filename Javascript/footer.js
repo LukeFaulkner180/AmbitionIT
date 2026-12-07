@@ -193,6 +193,18 @@ class SiteFooter extends HTMLElement {
                                 </li>
 
                                 <li>
+                                    <a href="/pages/web-applications.html">
+                                        Custom Web Applications
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="/pages/services.html#commerce">
+                                        E-commerce &amp; Bookings
+                                    </a>
+                                </li>
+
+                                <li>
                                     <a href="/pages/services.html#one-page-websites">
                                         One-Page Websites
                                     </a>

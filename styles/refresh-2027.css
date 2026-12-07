@@ -8,25 +8,25 @@
 
 :root {
     --ambition-font: Manrope, "Segoe UI", system-ui, sans-serif;
-    --ambition-ink: #191529;
-    --ambition-panel: #281f39;
-    --ambition-dark-border: #40364f;
-    --ambition-muted: #574d65;
-    --ambition-subtle: #6d627a;
-    --ambition-dim: #9c91aa;
-    --ambition-dim-light: #c8bbd7;
-    --ambition-line-strong: #dcd0e6;
-    --ambition-line: #e9e0f1;
-    --ambition-soft: #f7f4fb;
+    --ambition-ink: #110d31;
+    --ambition-panel: #261a46;
+    --ambition-dark-border: #493565;
+    --ambition-muted: #514867;
+    --ambition-subtle: #665c7b;
+    --ambition-dim: #998bad;
+    --ambition-dim-light: #c8badc;
+    --ambition-line-strong: #d9ccee;
+    --ambition-line: #e8e0f3;
+    --ambition-soft: #faf7ff;
     --ambition-paper: #fff;
-    --ambition-violet: #6039cc;
-    --ambition-violet-dark: #4c26aa;
-    --ambition-violet-soft: #f0e9fc;
-    --ambition-light-accent: #e7d7ff;
-    --ambition-focus: #8654e0;
-    --ambition-gradient: linear-gradient(108deg, #5832be, #7047d4);
-    --ambition-dark-gradient: linear-gradient(132deg, #1b1529, #2e2042 74%, #3e2855);
-    --ambition-shadow: 0 18px 46px #4933641c;
+    --ambition-violet: #5624cc;
+    --ambition-violet-dark: #3f178f;
+    --ambition-violet-soft: #f2eaff;
+    --ambition-light-accent: #ecdcff;
+    --ambition-focus: #7634e1;
+    --ambition-gradient: linear-gradient(108deg, #4120c8, #6d27ce 68%, #8d23b0);
+    --ambition-dark-gradient: linear-gradient(132deg, #171135, #2f1c54 74%, #48266a);
+    --ambition-shadow: 0 18px 48px #43246b1a;
 }
 
 body {

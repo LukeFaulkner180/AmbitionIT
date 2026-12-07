@@ -19,7 +19,8 @@
     <meta property="og:url" content="https://ambition-it.co.uk/pages/our-work.html">
     <meta property="og:image" content="https://ambition-it.co.uk/favicon-192.png">
     <meta name="twitter:card" content="summary">
-    <link rel="stylesheet" href="/styles/refresh-2027.css?v=2027-studio">
+    <link rel="stylesheet" href="/styles/refresh-2027.css?v=studio-premium">
+    <link rel="stylesheet" href="/styles/studio-pages.css?v=studio-premium">
 </head>
 
 <body>
@@ -39,6 +40,7 @@
                 <li><a href="/pages/services.html">Services</a></li>
                 <li><a href="/pages/pricing.html">Pricing</a></li>
                 <li><a href="/pages/web-design.html">Web Design</a></li>
+                <li><a href="/pages/web-applications.html">Web Applications</a></li>
                 <li><a class="active" href="/pages/our-work.html" aria-current="page">Our Work</a></li>
                 <li><a href="/pages/about.html">About Us</a></li>
                 <li><a class="contact-button" href="/pages/contact.html">Contact Us</a></li>
@@ -47,19 +49,20 @@
     </header>
 
     <main>
-        <section class="work-hero">
-            <div class="work-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="work-container work-hero-inner work-reveal">
-                <p class="work-eyebrow">Our Work</p>
-                <h1>Real businesses.<br><span>Real ambition.</span></h1>
-                <p>
-                    Explore the thinking, design and functionality behind
-                    projects created for businesses in Suffolk and beyond.
-                    Every website begins with a different requirement.
-                </p>
-                <a class="work-button work-button-dark" href="#featured-project">Explore Our Work <span aria-hidden="true">↓</span></a>
-            </div>
-        </section>
+        <section class="studio-hero work-hero" aria-labelledby="studio-page-title">
+    <div class="studio-wrap studio-hero-grid">
+        <div>
+            <p class="studio-kicker">Selected work</p>
+            <h1 id="studio-page-title">See the thinking <span>behind the work.</span></h1>
+            <p class="studio-hero-lead">Explore a live client project and original website concepts. Each example shows how design choices support a particular customer journey.</p>
+            <div class="studio-actions"><a class="studio-button studio-button-primary" href="#featured-project">See the Featured Project</a><a class="studio-button studio-button-secondary" href="#design-concepts">Explore Concepts</a></div>
+        </div>
+        <div class="studio-hero-aside"><div class="studio-scope-panel"><h2>Explore the portfolio</h2><dl>
+        <div><dt>Client work</dt><dd>An entertainment and booking website across two Suffolk venues.</dd></div>
+        <div><dt>Design concepts</dt><dd>Three original examples for hospitality, architecture and automotive services.</dd></div>
+    </dl></div></div>
+    </div>
+</section>
 
         <section class="work-featured" id="featured-project">
             <div class="work-container">
@@ -126,7 +129,7 @@
         <section class="work-story">
             <div class="work-container">
                 <div class="work-section-heading work-reveal">
-                    <div><p class="work-eyebrow">Behind the Project</p><h2>More than a new look.</h2><p>The project involved organising a large amount of content and functionality into one consistent, responsive experience.</p></div>
+                    <div><p class="work-eyebrow">Behind the Project</p><h2>One website for two venues.</h2><p>The project involved organising a large amount of content and functionality into one consistent, responsive experience.</p></div>
                 </div>
 
                 <div class="work-story-grid">
@@ -167,27 +170,40 @@
             </div>
         </section>
 
-        <section class="work-projects">
-            <div class="work-container">
-                <div class="work-section-heading work-reveal">
-                    <div><p class="work-eyebrow">More Projects</p><h2>Our work is growing.</h2><p>New client projects can be added here as Ambition IT continues to build its portfolio.</p></div>
-                </div>
+        
+<section class="studio-section studio-section-soft" id="design-concepts" aria-labelledby="design-concepts-title">
+    <div class="studio-wrap">
+        <div class="studio-section-heading">
+            <h2 id="design-concepts-title">A look at different design directions.</h2>
+            <p>These fictional examples show how the same level of care can suit very different businesses.</p>
+        </div>
+        <div class="studio-card-grid">
+    <article class="studio-card studio-portfolio-card">
+        <img src="/imgs/concepts/canary-table.jpg" width="640" height="640" alt="" loading="lazy" decoding="async">
+        <div>
+            <p class="studio-kicker">Hospitality website concept</p><h3>Canary Table</h3><p>A menu and enquiry journey designed for a fictional neighbourhood café.</p>
+            <a class="studio-text-link" href="/examples/canary-table.html">Open the Canary Table concept</a>
+        </div>
+    </article>
+    <article class="studio-card studio-portfolio-card">
+        <img src="/imgs/concepts/fenlight-studio.jpg" width="640" height="640" alt="" loading="lazy" decoding="async">
+        <div>
+            <p class="studio-kicker">Architecture website concept</p><h3>Fenlight Studio</h3><p>A quiet, image-led portfolio for a fictional residential practice.</p>
+            <a class="studio-text-link" href="/examples/fenlight-studio.html">Open the Fenlight Studio concept</a>
+        </div>
+    </article>
+    <article class="studio-card studio-portfolio-card">
+        <img src="/imgs/concepts/peverell-detailing.jpg" width="640" height="640" alt="" loading="lazy" decoding="async">
+        <div>
+            <p class="studio-kicker">Automotive website concept</p><h3>Peverell Auto Care</h3><p>Clear service packages and next steps for a fictional detailing business.</p>
+            <a class="studio-text-link" href="/examples/peverell-auto-care.html">Open the Peverell Auto Care concept</a>
+        </div>
+    </article>
+</div>
+    </div>
+</section>
 
-                <div class="work-project-grid">
-                    <article class="work-coming-card work-reveal">
-                        <div class="work-coming-top"><span>Project 02</span><span class="work-status"><i></i> Coming soon</span></div>
-                        <div class="work-coming-visual"><span>New client</span><strong>+</strong></div>
-                        <h3>New Client Project</h3>
-                        <p>A new Ambition IT client project is currently waiting to be announced.</p>
-                        <div class="work-progress" aria-label="Project announcement progress"><span style="--progress: 50%"></span></div>
-                        <a href="/pages/contact.html">Discuss Your Project →</a>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <section class="work-final">
+<section class="work-final">
             <div class="work-container work-final-inner work-reveal">
                 <div><p class="work-eyebrow">Your Project Could Be Next</p><h2>Let’s create something worth showcasing.</h2></div>
                 <div class="work-final-actions"><a class="work-button work-button-white" href="/pages/contact.html">Start Your Project →</a><a class="work-button work-button-outline" href="/pages/pricing.html">View Pricing</a></div>
@@ -198,7 +214,7 @@
     <site-footer></site-footer>
 
     <script src="/Javascript/main.js?v=refresh-2027" defer></script>
-    <script src="/Javascript/footer.js?v=2027-studio" defer></script>
+    <script src="/Javascript/footer.js?v=studio-premium" defer></script>
     <script src="/Javascript/our-work.js" defer></script>
 </body>
 </html>
