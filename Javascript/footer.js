@@ -156,17 +156,7 @@ class SiteFooter extends HTMLElement {
                                     </a>
                                 </li>
 
-                                <li>
-                                    <a href="https://portal.ambition-it.co.uk/login">
-                                        Client Hub
-                                    </a>
-                                </li>
 
-                                <li>
-                                    <a href="/pages/free-website.html">
-                                        Free Website Programme
-                                    </a>
-                                </li>
 
                                 <li>
                                     <a href="/#process">

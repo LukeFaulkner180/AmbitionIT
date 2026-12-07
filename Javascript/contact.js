@@ -506,6 +506,18 @@ function setupPricingEstimateHandoff() {
     ).textContent =
         `${money.format(estimate.costs.annualHosting)}/year`;
 
+    const hasManagementSelection = typeof estimate.includeManagement === "boolean" &&
+        Number.isFinite(estimate.costs.monthlyManagement);
+    const managementCost = hasManagementSelection
+        ? `${money.format(estimate.costs.monthlyManagement)}/month`
+        : "";
+
+    const managementRow = document.querySelector("#contact-estimate-management-row");
+    if (managementRow) {
+        managementRow.hidden = !hasManagementSelection;
+        managementRow.querySelector("strong").textContent = managementCost;
+    }
+
     const promotionMessage = document.querySelector(
         "#contact-estimate-promotion"
     );
@@ -535,6 +547,9 @@ function setupPricingEstimateHandoff() {
         "#estimate-product-uploads": estimate.productUploads
             ? "Yes — up to five simple products per month"
             : "No",
+        "#estimate-website-management": hasManagementSelection
+            ? (estimate.includeManagement ? managementCost : "Declined")
+            : "",
         "#estimate-project-total": money.format(
             estimate.costs.projectTotal
         ),

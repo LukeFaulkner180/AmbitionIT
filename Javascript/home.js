@@ -24,7 +24,7 @@ function setupFeatureCarousel() {
 
     function lastPosition() {
         const visibleCards = Number(getComputedStyle(track).getPropertyValue("--feature-columns"));
-        return cards.length - visibleCards;
+        return Math.max(0, cards.length - visibleCards);
     }
 
     function currentPosition() {
@@ -43,6 +43,8 @@ function setupFeatureCarousel() {
         const current = currentPosition();
         const last = lastPosition();
 
+        controls.hidden = last === 0;
+        track.tabIndex = last === 0 ? -1 : 0;
         previousButton.setAttribute("aria-disabled", String(current === 0));
         nextButton.setAttribute("aria-disabled", String(current === last));
         positionButtons.forEach((button, position) => {
@@ -57,7 +59,6 @@ function setupFeatureCarousel() {
 
     dots.append(...positionButtons);
     carousel.classList.add("is-enhanced");
-    controls.hidden = false;
     previousButton.addEventListener("click", () => goToPosition(currentPosition() - 1));
     nextButton.addEventListener("click", () => goToPosition(currentPosition() + 1));
     track.addEventListener("scroll", updateControls, { passive: true });

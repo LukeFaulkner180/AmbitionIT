@@ -130,7 +130,8 @@ function normaliseSelection(selection = {}) {
         packageKey,
         extraPages,
         addons,
-        productUploads
+        productUploads,
+        includeManagement: selection.includeManagement !== false
     };
 }
 
@@ -143,14 +144,16 @@ function calculateEstimate(selection = {}, promotion = null) {
         packageData.price +
         normalised.extraPages * pricingConfig.extraPagePrice;
 
-    let monthlyServices =
+    const baseManagementMonthly =
         normalised.packageKey === "one-page"
             ? pricingConfig.annualCosts.management.onePageMonthly
             : pricingConfig.annualCosts.management.multiPageMonthly;
 
-    monthlyServices +=
+    const managementRate = baseManagementMonthly +
         normalised.extraPages *
         pricingConfig.extraPageMonthlyPrice;
+    const monthlyManagement = normalised.includeManagement ? managementRate : 0;
+    let monthlyAddons = 0;
 
     const includedItems = [packageData.name];
 
@@ -166,7 +169,7 @@ function calculateEstimate(selection = {}, promotion = null) {
         const addon = pricingConfig.addons[addonKey];
 
         projectSubtotal += addon.price;
-        monthlyServices += addon.monthlyPrice;
+        monthlyAddons += addon.monthlyPrice;
 
         includedItems.push(
             addon.monthlyPrice > 0
@@ -183,7 +186,7 @@ function calculateEstimate(selection = {}, promotion = null) {
     });
 
     if (normalised.productUploads) {
-        monthlyServices +=
+        monthlyAddons +=
             pricingConfig.productUploads.monthlyPrice;
 
         includedItems.push(
@@ -219,6 +222,7 @@ function calculateEstimate(selection = {}, promotion = null) {
                 normalised.extraPages *
                 pricingConfig.annualCosts.hosting.perExtraPageAnnual;
 
+    const monthlyServices = monthlyManagement + monthlyAddons;
     const servicesAnnual = monthlyServices * 12;
 
     return {
@@ -238,6 +242,9 @@ function calculateEstimate(selection = {}, promotion = null) {
             }
             : null,
         projectTotal,
+        managementRate,
+        monthlyManagement,
+        monthlyAddons,
         monthlyServices,
         servicesAnnual,
         hostingAnnual,
@@ -275,6 +282,7 @@ function createEstimateState(estimate) {
         totalPages: estimate.totalPages,
         addons: estimate.selectedAddons,
         productUploads: estimate.productUploads,
+        includeManagement: estimate.includeManagement,
         includedItems: estimate.includedItems,
         costs: {
             projectSubtotal: estimate.projectSubtotal,
@@ -282,6 +290,8 @@ function createEstimateState(estimate) {
                 ? estimate.promotion.discountAmount
                 : 0,
             projectTotal: estimate.projectTotal,
+            monthlyManagement: estimate.monthlyManagement,
+            monthlyAddons: estimate.monthlyAddons,
             monthlyServices: estimate.monthlyServices,
             annualServices: estimate.servicesAnnual,
             annualHosting: estimate.hostingAnnual,
@@ -308,12 +318,16 @@ function setupEstimateBuilder() {
     const monthlyServicesTotal = document.querySelector(
         "#monthly-services-total"
     );
-    const managementTotal = document.querySelector("#management-total");
+    const monthlyManagementTotal = document.querySelector("#monthly-management-total");
+    const monthlyAddonsTotal = document.querySelector("#monthly-addons-total");
+    const annualServicesTotal = document.querySelector("#annual-services-total");
     const hostingTotal = document.querySelector("#hosting-total");
     const annualTotal = document.querySelector("#annual-total");
     const builderManagementTotal = document.querySelector(
         "#builder-management-total"
     );
+    const managementInput = document.querySelector("#include-management");
+    const managementOptionPrice = document.querySelector("#management-option-price");
     const builderHostingTotal = document.querySelector(
         "#builder-hosting-total"
     );
@@ -419,6 +433,7 @@ function setupEstimateBuilder() {
     function readSelection() {
         return {
             packageKey: selectedPackageKey(),
+            includeManagement: managementInput.checked,
             extraPages: extraPagesInput.value,
             addons: Array.from(
                 form.querySelectorAll(
@@ -444,7 +459,11 @@ function setupEstimateBuilder() {
         buildTotal.textContent = money.format(estimate.projectTotal);
         monthlyServicesTotal.textContent =
             `${money.format(estimate.monthlyServices)}/month`;
-        managementTotal.textContent = money.format(
+        monthlyManagementTotal.textContent =
+            `${money.format(estimate.monthlyManagement)}/month`;
+        monthlyAddonsTotal.textContent =
+            `${money.format(estimate.monthlyAddons)}/month`;
+        annualServicesTotal.textContent = money.format(
             estimate.servicesAnnual
         );
         hostingTotal.textContent = money.format(
@@ -452,8 +471,10 @@ function setupEstimateBuilder() {
         );
         annualTotal.textContent = money.format(estimate.annualTotal);
         builderManagementTotal.textContent =
-            `${money.format(estimate.monthlyServices)}/month · ` +
-            `${money.format(estimate.servicesAnnual)}/year`;
+            `${money.format(estimate.monthlyManagement)}/month · ` +
+            `${money.format(estimate.monthlyManagement * 12)}/year`;
+        managementOptionPrice.textContent =
+            `${money.format(estimate.managementRate)}/month`;
         builderHostingTotal.textContent =
             `${money.format(estimate.hostingAnnual)}/year`;
 

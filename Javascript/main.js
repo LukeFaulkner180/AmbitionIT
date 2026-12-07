@@ -34,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setupMobileMenu();
     setupProcessAnimations();
     setupPageLoadAnimations();
+    setupSectionReveals();
     setupWebsitePromotion();
 });
 
@@ -443,67 +444,29 @@ function setupProjectStatisticsAnimation() {
 }
 
 
-document.addEventListener("DOMContentLoaded", () => {
-    setupAmbientBackground();
-});
-
-function setupAmbientBackground() {
+function setupSectionReveals() {
     if (
-        document.body.classList.contains("home-page") ||
-        document.querySelector(".site-ambient-background")
+        !("IntersectionObserver" in window) ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
         return;
     }
 
-    const ambientBackground =
-        document.createElement("div");
-
-    ambientBackground.className =
-        "site-ambient-background";
-
-    ambientBackground.setAttribute(
-        "aria-hidden",
-        "true"
+    const containers = document.querySelectorAll(
+        "main > section:not(:first-of-type) > div:first-of-type"
     );
 
-    ambientBackground.innerHTML = `
-        <span class="ambient-shape ambient-shape-one"></span>
-        <span class="ambient-shape ambient-shape-two"></span>
-        <span class="ambient-shape ambient-shape-three"></span>
-        <span class="ambient-shape ambient-shape-four"></span>
-        <span class="ambient-shape ambient-shape-five"></span>
-        <span class="ambient-cursor-light"></span>
-    `;
+    const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+            if (entry.isIntersecting) {
+                entry.target.dataset.refreshVisible = "";
+                observer.unobserve(entry.target);
+            }
+        }
+    }, { rootMargin: "0px 0px -40px" });
 
-    document.body.appendChild(ambientBackground);
-
-    setupAmbientCursorLight(ambientBackground);
-}
-
-function setupAmbientCursorLight(ambientBackground) {
-    const cursorLight = ambientBackground.querySelector(
-        ".ambient-cursor-light"
-    );
-
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    const touchDevice = window.matchMedia(
-        "(pointer: coarse)"
-    ).matches;
-
-    if (
-        !cursorLight ||
-        reducedMotion ||
-        touchDevice
-    ) {
-        return;
-    }
-
-    window.addEventListener("pointermove", (event) => {
-        cursorLight.style.left = `${event.clientX}px`;
-        cursorLight.style.top = `${event.clientY}px`;
+    containers.forEach((container) => {
+        observer.observe(container);
     });
 }
 
