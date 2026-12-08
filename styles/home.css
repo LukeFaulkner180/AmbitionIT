@@ -310,10 +310,17 @@
         display: grid;
         grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
         min-height: 263px;
+        align-items: stretch;
     }
 
     .home-service-art {
+        align-content: center;
         padding-left: 4px;
+        overflow: visible;
+    }
+
+    .home-service-art :is(.home-service-browser, .home-workflow-demo) {
+        transform: rotate(-6deg) translateX(3%);
     }
 }
 
