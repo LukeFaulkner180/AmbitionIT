@@ -132,6 +132,11 @@ main > .studio-hero::after {
     display: none;
 }
 
+main > .studio-home-hero {
+    padding-block: clamp(53px, 7.4vw, 106px);
+    background: radial-gradient(ellipse at 96% 25%, #f2e7ff 0, transparent 59%), #fff;
+}
+
 .studio-home-grid,
 .studio-hero-grid {
     position: relative;
@@ -139,6 +144,10 @@ main > .studio-hero::after {
     grid-template-columns: minmax(0, .98fr) minmax(0, 1fr);
     align-items: center;
     gap: clamp(25px, 4.5vw, 68px);
+}
+
+.studio-home-grid {
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
 }
 
 .studio-home-hero h1,
@@ -153,6 +162,16 @@ main > .studio-hero h1 {
 
 main > .studio-hero h1 {
     font-size: clamp(2.55rem, 4.55vw, 4.5rem);
+}
+
+.studio-home-hero h1 {
+    font-size: clamp(2.7rem, 5.1vw, 5.05rem);
+    letter-spacing: -.068em;
+    line-height: 1.02;
+}
+
+.studio-home-copy .studio-button {
+    gap: 9px;
 }
 
 .studio-home-hero h1 span,
@@ -200,37 +219,24 @@ main > .studio-hero h1 span,
 .studio-home-art {
     position: relative;
     isolation: isolate;
-    min-height: 386px;
-    aspect-ratio: 1.22;
-    background: radial-gradient(ellipse at 76% 24%, #f4ddfb, transparent 54%), #f9f3ff;
-    border: 1px solid #efddf8;
-    border-radius: 30px;
+    min-height: 402px;
+    aspect-ratio: 1.25;
+    overflow: clip;
+    background: center / cover no-repeat url("/imgs/studio/ribbon-glass.jpg"),
+        radial-gradient(ellipse at 85% 15%, #7a2cbd, transparent 63%), #20143e;
+    border: 1px solid #65508b;
+    border-radius: var(--studio-radius, 26px);
+    box-shadow: 0 27px 66px #38206437;
 }
 
-.studio-home-art::before,
 .studio-home-art::after {
     position: absolute;
-    z-index: -1;
-    width: clamp(78px, 16vw, 196px);
-    aspect-ratio: 1;
-    border-radius: 50%;
+    z-index: 3;
+    inset: 0;
+    border: 1px solid #ffffff24;
+    border-radius: inherit;
+    pointer-events: none;
     content: "";
-}
-
-.studio-home-art::before {
-    top: -13px;
-    right: 2.5%;
-    background:
-        radial-gradient(ellipse at 32% 22%, #f898ff9c, transparent 44%),
-        linear-gradient(143deg, #9637ee 6%, #ae24dc 49%, #e90c8d 83%, #ff67aa);
-    box-shadow: inset 0 0 11px #fbb7ffb0, 0 12px 37px #9a28c940;
-}
-
-.studio-home-art::after {
-    bottom: 2%;
-    left: 2%;
-    width: 67px;
-    background: linear-gradient(148deg, #f5c4ff, #c066f3 56%, #bd27b5);
 }
 
 .studio-website-window,
@@ -247,9 +253,10 @@ main > .studio-hero h1 span,
     position: absolute;
     z-index: 1;
     top: 12%;
-    left: 5%;
-    width: 75%;
+    left: 7%;
+    width: 76%;
     transform: rotate(-5deg);
+    box-shadow: 0 19px 39px #0d071661;
 }
 
 .studio-window-bar {
@@ -311,11 +318,11 @@ main > .studio-hero h1 span,
 .studio-dashboard-float {
     position: absolute;
     z-index: 2;
-    right: -2%;
-    bottom: 5%;
-    width: 61%;
-    transform: rotate(4deg);
-    box-shadow: 0 18px 42px #411f6b35;
+    right: 4%;
+    bottom: 7%;
+    width: 64%;
+    transform: rotate(3.5deg);
+    box-shadow: 0 21px 44px #110a266e;
 }
 
 .studio-dashboard-body {
@@ -735,8 +742,8 @@ main > .studio-hero h1 span,
     .studio-hero-grid { grid-template-columns: minmax(0, 1fr); }
     .studio-home-showcase,
     .studio-hero-aside { width: min(100%, 550px); }
-    .studio-home-art { min-height: 0; aspect-ratio: 1.24; border-radius: 20px; }
-    .studio-dashboard-float { right: 1%; bottom: 4%; }
+    .studio-home-art { min-height: 0; aspect-ratio: 1.24; }
+    .studio-dashboard-float { right: 4%; bottom: 6%; }
     .studio-callout { align-items: flex-start; flex-direction: column; }
 }
 

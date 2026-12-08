@@ -151,7 +151,8 @@ a:focus-visible {
     overflow: hidden;
     background: var(--panel);
     border: 1px solid var(--stroke);
-    border-radius: 18px;
+    border-radius: 24px;
+    box-shadow: 0 20px 55px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .demo-art img {
@@ -189,7 +190,7 @@ a:focus-visible {
     padding: 19px;
     background: var(--panel);
     border: 1px solid var(--stroke);
-    border-radius: 12px;
+    border-radius: 16px;
 }
 
 .demo-cards h3,
