@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
     add(document.querySelector(".about-story-heading"), "from-left");
     add(document.querySelector(".about-story-copy"), "from-right", 100);
     add(document.querySelector(".about-location-image"), "scale-in");
-    add(document.querySelector(".about-location-copy"), "from-right", 100);
+    add(document.querySelector(".about-location-copy"), "", 100);
     add(document.querySelector(".about-section-heading"));
     document.querySelectorAll(".coverage-card").forEach((card, index) => add(card, "", (index % 4) * 75));
     add(document.querySelector(".about-values-panel"), "scale-in");

@@ -850,6 +850,7 @@
 
 .interior-location-media {
     position: relative;
+    width: 100%;
     min-width: 0;
     min-height: 240px;
     aspect-ratio: 1.4;
