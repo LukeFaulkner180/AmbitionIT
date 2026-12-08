@@ -452,9 +452,17 @@ function setupSectionReveals() {
         return;
     }
 
-    const containers = document.querySelectorAll(
-        "main > section:not(:first-of-type) > div:first-of-type"
-    );
+    const sections = document.querySelectorAll("main > section:not(:first-of-type)");
+    const panels = [
+        ".home-section-intro", ".home-feature", ".home-coverage-card",
+        ".home-case-copy", ".home-case-showcase", ".home-starter-copy",
+        ".home-founder-photo", ".home-founder-copy", ".home-delivery-list > li",
+        ".home-estimate-copy", ".home-estimate-panel", ".home-questions-list",
+        ".studio-section-heading", ".studio-card-grid > article",
+        ".studio-format-grid > article", ".studio-delivery-list > li",
+        ".interior-platform-grid > article", ".interior-flow > div",
+        ".interior-project-copy", ".interior-project-figure", ".package-card"
+    ].join(", ");
 
     const observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {
@@ -463,11 +471,21 @@ function setupSectionReveals() {
                 observer.unobserve(entry.target);
             }
         }
-    }, { rootMargin: "0px 0px -40px" });
+    }, { rootMargin: "0px 0px 12px 0px" });
 
-    containers.forEach((container) => {
-        observer.observe(container);
-    });
+    for (const section of sections) {
+        const targets = section.querySelectorAll(panels);
+        if (targets.length) {
+            targets.forEach((target) => observer.observe(target));
+        } else if (section.firstElementChild && !section.querySelector("form")) {
+            observer.observe(section.firstElementChild);
+        }
+    }
+
+    const footerInvite = document.querySelector(".studio-footer-invite");
+    if (footerInvite) {
+        observer.observe(footerInvite);
+    }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
